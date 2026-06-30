@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه سوال مهم ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Tahoma,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe6ec,#fff7f9);
+    overflow:hidden;
+}
+
+.card{
+    background:#fff;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.1);
+    text-align:center;
+    min-width:350px;
+    position:relative;
+}
+
+h1{
+    font-size:30px;
+    color:#ff4f7b;
+    margin-bottom:35px;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+}
+
+button{
+    border:none;
+    padding:15px 35px;
+    font-size:20px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+#yes{
+    background:#ff5b8a;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.08);
+}
+
+#no{
+    background:#ddd;
+    color:#444;
+    position:absolute;
+    left:220px;
+    top:0;
+}
+
+#result{
+    margin-top:25px;
+    font-size:24px;
+    color:#ff4f7b;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1><b>خانم خاشعی منو دوست داری؟ 💖</b></h1>
+
+<div class="buttons">
+<button id="yes">آره ❤️</button>
+<button id="no">نه 🙈</button>
+</div>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton(){
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=Math.random()*maxX+"px";
+    noBtn.style.top=Math.random()*maxY+"px";
+}
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("touchstart",function(e){
+    e.preventDefault();
+    moveButton();
+});
+
+document.getElementById("yes").onclick=function(){
+    document.getElementById("result").innerHTML="🥹❤️ می‌دونستم جواب همینه!";
+}
+</script>
+
+</body>
+</html>
